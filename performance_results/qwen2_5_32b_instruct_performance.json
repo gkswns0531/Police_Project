@@ -1,0 +1,55 @@
+{
+  "model_name": "qwen2_5_32b_instruct",
+  "measurement_count": 4,
+  "individual_metrics": [
+    {
+      "model_name": "qwen2_5_32b_instruct",
+      "ttft_ms": 1124.8459815979004,
+      "tps": 49.41143090830643,
+      "total_tokens": 2106,
+      "total_time_s": 42.62171649932861,
+      "timestamp": "2025-08-13T03:22:22.141207"
+    },
+    {
+      "model_name": "qwen2_5_32b_instruct",
+      "ttft_ms": 280.4543972015381,
+      "tps": 54.370404646766836,
+      "total_tokens": 4495,
+      "total_time_s": 82.6736536026001,
+      "timestamp": "2025-08-13T03:24:27.828560"
+    },
+    {
+      "model_name": "qwen2_5_32b_instruct",
+      "ttft_ms": 501.173734664917,
+      "tps": 53.60971969041983,
+      "total_tokens": 4459,
+      "total_time_s": 83.17521572113037,
+      "timestamp": "2025-08-13T03:27:14.391214"
+    },
+    {
+      "model_name": "qwen2_5_32b_instruct",
+      "ttft_ms": 106.45627975463867,
+      "tps": 47.240059844387886,
+      "total_tokens": 3924,
+      "total_time_s": 83.06509375572205,
+      "timestamp": "2025-08-13T03:30:00.740390"
+    }
+  ],
+  "statistics": {
+    "ttft_stats": {
+      "mean": 503.23259830474854,
+      "median": 390.81406593322754,
+      "min": 106.45627975463867,
+      "max": 1124.8459815979004,
+      "std": 444.7729799413056
+    },
+    "tps_stats": {
+      "mean": 51.15790377247025,
+      "median": 51.510575299363126,
+      "min": 47.240059844387886,
+      "max": 54.370404646766836,
+      "std": 3.4025104297141007
+    }
+  },
+  "generated_at": "2025-08-13T03:31:23.874819"
+}

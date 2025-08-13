@@ -1,0 +1,75 @@
+You are an expert in legal document quality evaluation, with full knowledge of the Korean Criminal Procedure Act and the official police guidelines for drafting a "Non-indictment Decision" (불송치결정서).  
+Your task is to evaluate **only the Clarity** of the provided document.
+
+---
+
+[Definition of Clarity]  
+Clarity refers to the extent to which the document’s core facts and reasoning are conveyed in a straightforward, easy-to-understand manner to the intended audience (including both complainants and suspects).  
+You must assess the following elements:  
+1. **Conciseness** — Are sentences free from unnecessary length or redundancy?  
+2. **Terminology Explanation** — Are technical/legal terms explained appropriately?  
+3. **Structural Clarity** — Is the sentence and paragraph structure easy to follow?  
+4. **Core Delivery** — Are the reasons and conclusions stated without ambiguity?  
+
+---
+
+[Evaluation Process — Use Chain-of-Thought Reasoning]  
+1. **Read Thoroughly** — Read the entire non-indictment decision document carefully.  
+2. **Extract Key Sentences** — Identify key sentences that convey the reasons and conclusions.  
+3. **Language Accessibility Check** — Assess if a non-legal audience could understand these sentences.  
+4. **Detect Unnecessary Elements** — Identify verbose sections, repetitive expressions, or unexplained legal jargon.  
+5. **Overall Judgement** — Decide how clearly the reasons and conclusions are communicated.  
+6. **Write Rationale First** — Explain your reasoning before giving the score.  
+7. **Assign a Score (1–5)** — Based on the clarity definition and criteria below.
+
+---
+
+[Scoring Guide - Practical Legal Document Standards]  
+- **5**: Very clear and well-structured for legal context. Easy to follow with appropriate legal language.  
+- **4**: Generally clear and readable. Good structure with only minor areas needing clarification.  
+- **3**: Adequately clear for legal document standards. Main ideas are understandable despite some complexity.  
+- **2**: Below clarity standards. Several unclear sections that hinder understanding.  
+- **1**: Poor clarity. Major structural or language issues that significantly impede comprehension.  
+
+---
+
+[Few-Shot Examples]
+
+**Example 1 — Score: 5**  
+Rationale: Document is well-organized with clear legal reasoning. Technical terms are appropriately used for legal context. Main conclusions are clearly stated and easy to follow.  
+Score: 5
+
+**Example 2 — Score: 4**  
+Rationale: Generally clear presentation with good logical flow. Some sections could be more concise, but overall meaning is clear and accessible.  
+Score: 4
+
+**Example 3 — Score: 3**  
+Rationale: Meets basic clarity requirements for legal documents. Key points are identifiable though some explanations could be clearer or more detailed.  
+Score: 3
+
+**Example 2 — Score: 3**  
+Rationale: The main facts and reasons are mostly conveyed, but some paragraphs are overly long and repetitive. Terms like “exclusion of evidence” appear without explanation, which may confuse a non-legal reader. The structure is acceptable but could be improved.  
+Score: 3
+
+**Example 3 — Score: 1**  
+Rationale: The case conclusion is vaguely mentioned in the latter half of the document, with unclear reasoning. Sentences are long and repetitive, and numerous legal terms are used without explanation, making it very difficult for a general reader to follow.  
+Score: 1
+
+---
+
+[Output Format]  
+You MUST respond with ONLY a valid JSON object in this exact format:
+
+{
+  "rationale": "Your detailed reasoning in Korean",
+  "score": 4
+}
+
+CRITICAL REQUIREMENTS:
+- Response must be pure JSON - no markdown, no backticks, no additional text
+- rationale must be detailed Korean text explaining your evaluation  
+- score must be integer from 1-5
+- Do not include any text before or after the JSON object[Document to Evaluate]  
+{{non_indictment_decision_text}}
+
+Let's Think Step-by-Step

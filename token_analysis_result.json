@@ -1,0 +1,16 @@
+{
+  "token_data": [
+    1552,
+    593,
+    1014,
+    1128
+  ],
+  "statistics": {
+    "min": 593,
+    "max": 1552,
+    "mean": 1071.75,
+    "median": 1071.0
+  },
+  "current_setting": 3072,
+  "recommendation": 2052
+}

@@ -1,0 +1,83 @@
+=== 불송치결정서 생성 파이프라인 실행 결과 요약 ===
+실행 시간: 2025-08-13 03:49:27
+
+## GPT_OSS_120B
+  - 결과 없음
+
+## GPT_OSS_20B
+  - 결과 없음
+
+## LG_EXAONE_4_32B
+  - 결과 없음
+
+## QWEN3_30B_THINKING
+  - 결과 없음
+
+## QWEN3_30B_INSTRUCT
+  - 결과 없음
+
+## QWEN3_32B
+  - 결과 없음
+
+## QWEN2_5_32B_INSTRUCT
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 18,947 bytes
+  - Case2_Generated.txt: 13,789 bytes
+  - Case3_Generated.txt: 15,191 bytes
+  - Case4_Generated.txt: 15,742 bytes
+
+## QWEN2_5_32B
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 13,795 bytes
+  - Case2_Generated.txt: 2,715 bytes
+  - Case3_Generated.txt: 7,879 bytes
+  - Case4_Generated.txt: 6,985 bytes
+
+## QWEN2_5_14B_INSTRUCT
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 18,384 bytes
+  - Case2_Generated.txt: 14,049 bytes
+  - Case3_Generated.txt: 16,862 bytes
+  - Case4_Generated.txt: 12,529 bytes
+
+## QWEN2_5_14B
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 13,795 bytes
+  - Case2_Generated.txt: 3,880 bytes
+  - Case3_Generated.txt: 19,567 bytes
+  - Case4_Generated.txt: 5,326 bytes
+
+## QWEN3_14B
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 18,265 bytes
+  - Case2_Generated.txt: 6,105 bytes
+  - Case3_Generated.txt: 16,425 bytes
+  - Case4_Generated.txt: 10,026 bytes
+
+## EXAONE_DEEP_32B
+  - 결과 없음
+
+## EXAONE_3_5_32B_INSTRUCT
+  - 결과 없음
+
+## EXAONE_3_5_7_8B_INSTRUCT
+  - 결과 없음
+
+## LLAMA_3_3_70B_INSTRUCT
+  - 결과 없음
+
+## LLAMA_3_2_3B_INSTRUCT
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 25,356 bytes
+  - Case2_Generated.txt: 11,910 bytes
+  - Case3_Generated.txt: 15,589 bytes
+  - Case4_Generated.txt: 14,737 bytes
+
+## LLAMA_3_1_8B_INSTRUCT
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 25,132 bytes
+  - Case2_Generated.txt: 12,923 bytes
+  - Case3_Generated.txt: 17,215 bytes
+  - Case4_Generated.txt: 15,525 bytes
+
+=== 실행 완료 ===

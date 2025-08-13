@@ -1,0 +1,24 @@
+{
+  "label_stats": {
+    "min": 593,
+    "max": 1552,
+    "avg": 1071.75,
+    "data": [
+      1552,
+      593,
+      1014,
+      1128
+    ]
+  },
+  "actual_generation": 5982,
+  "current_setting": 3072,
+  "recommendations": {
+    "Label 기준 (최대 + 여유)": 2052,
+    "Label 기준 (평균 * 2)": 2143,
+    "실제 생성 기준": 6982,
+    "실제 생성 기준 (1.5배)": 8973,
+    "안전한 설정 (8K)": 8000,
+    "매우 안전한 설정 (12K)": 12000
+  },
+  "final_recommendation": 8000
+}

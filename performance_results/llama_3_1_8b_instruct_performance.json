@@ -1,0 +1,55 @@
+{
+  "model_name": "llama_3_1_8b_instruct",
+  "measurement_count": 4,
+  "individual_metrics": [
+    {
+      "model_name": "llama_3_1_8b_instruct",
+      "ttft_ms": 342.7290916442871,
+      "tps": 160.28005595078466,
+      "total_tokens": 4483,
+      "total_time_s": 27.96979308128357,
+      "timestamp": "2025-08-13T02:12:26.529063"
+    },
+    {
+      "model_name": "llama_3_1_8b_instruct",
+      "ttft_ms": 117.50054359436035,
+      "tps": 161.6325826018525,
+      "total_tokens": 4414,
+      "total_time_s": 27.308850288391113,
+      "timestamp": "2025-08-13T02:13:21.953934"
+    },
+    {
+      "model_name": "llama_3_1_8b_instruct",
+      "ttft_ms": 179.89873886108398,
+      "tps": 155.20797832895258,
+      "total_tokens": 4276,
+      "total_time_s": 27.550130128860474,
+      "timestamp": "2025-08-13T02:14:16.995501"
+    },
+    {
+      "model_name": "llama_3_1_8b_instruct",
+      "ttft_ms": 84.56015586853027,
+      "tps": 163.83973653802934,
+      "total_tokens": 4494,
+      "total_time_s": 27.429243326187134,
+      "timestamp": "2025-08-13T02:15:12.023334"
+    }
+  ],
+  "statistics": {
+    "ttft_stats": {
+      "mean": 181.17213249206543,
+      "median": 148.69964122772217,
+      "min": 84.56015586853027,
+      "max": 342.7290916442871,
+      "std": 114.73188722948373
+    },
+    "tps_stats": {
+      "mean": 160.24008835490477,
+      "median": 160.9563192763186,
+      "min": 155.20797832895258,
+      "max": 163.83973653802934,
+      "std": 3.661522269587863
+    }
+  },
+  "generated_at": "2025-08-13T02:15:39.463612"
+}

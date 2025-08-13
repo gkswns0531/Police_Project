@@ -1,0 +1,872 @@
+#!/usr/bin/env python3
+
+"""
+LLM-as-a-Judge 시스템
+불송치결정서 품질 평가를 위한 8개 기준 자동 평가
+"""
+
+import os
+import sys
+import json
+import time
+import logging
+from pathlib import Path
+from typing import Dict, List, Tuple, Optional
+from dataclasses import dataclass
+import openai
+from openai import OpenAI
+
+# 로깅 설정
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('llm_judge.log'),
+        logging.StreamHandler(sys.stdout)
+    ]
+)
+logger = logging.getLogger(__name__)
+
+@dataclass
+class EvaluationResult:
+    """평가 결과 데이터 클래스"""
+    criterion: str
+    score: int
+    rationale: str
+    raw_response: str
+
+@dataclass
+class CostInfo:
+    """비용 정보 데이터 클래스"""
+    input_tokens: int
+    output_tokens: int
+    input_cost: float
+    output_cost: float
+    total_cost: float
+
+@dataclass
+class DocumentEvaluation:
+    """문서 평가 결과 데이터 클래스"""
+    document_name: str
+    document_content: str
+    evaluations: List[EvaluationResult]
+    total_score: float
+    evaluation_time: float
+    cost_info: CostInfo
+
+class LLMJudge:
+    """LLM-as-a-Judge 평가 시스템"""
+    
+    def __init__(self, api_key: Optional[str] = None, model: str = "gpt-5-nano"):
+        """
+        초기화
+        
+        Args:
+            api_key: OpenAI API 키 (None이면 환경변수에서 가져옴)
+            model: 사용할 모델 (gpt-5, gpt-5-mini, gpt-5-nano)
+        """
+        self.api_key = api_key or os.getenv("OPENAI_API_KEY")
+        self.model = model
+        
+        if not self.api_key:
+            raise ValueError("OpenAI API key가 필요합니다. 환경변수 OPENAI_API_KEY 설정 또는 직접 전달")
+        
+        self.client = OpenAI(api_key=self.api_key)
+        
+        # 평가 기준 로드
+        self.evaluation_criteria = self._load_evaluation_criteria()
+        
+        # 결과 저장 디렉토리
+        self.results_path = Path("./evaluation_results")
+        self.results_path.mkdir(exist_ok=True)
+        
+        # 비용 계산을 위한 토큰 가격 (1000토큰당 USD)
+        self.token_prices = self._get_token_prices(self.model)
+        
+        # 비용 누적 추적
+        self.total_cost_info = CostInfo(0, 0, 0.0, 0.0, 0.0)
+        
+        logger.info(f"LLMJudge 초기화 완료")
+        logger.info(f"모델: {self.model}")
+        logger.info(f"평가 기준: {len(self.evaluation_criteria)}개")
+        logger.info(f"결과 저장 경로: {self.results_path}")
+        logger.info(f"토큰 가격: Input ${self.token_prices['input']}/1K, Output ${self.token_prices['output']}/1K")
+
+    def _load_evaluation_criteria(self) -> Dict[str, str]:
+        """8개 평가 기준 프롬프트 로드"""
+        prompts_path = Path("./prompts")
+        
+        if not prompts_path.exists():
+            raise FileNotFoundError("prompts/ 디렉토리를 찾을 수 없습니다.")
+        
+        criteria = {}
+        criteria_files = {
+            "accurate": "정확성 (Factual Accuracy & Completeness)",
+            "clarity": "명료성 (Clarity)",
+            "coherence": "일관성 (Coherence)", 
+            "completeness": "완전성 (Completeness)",
+            "consistency": "일치성 (Consistency)",
+            "neutrality": "중립성 (Neutrality)",
+            "persuasiveness": "설득력 (Persuasiveness)",
+            "validity": "유효성 (Validity)"
+        }
+        
+        for file_key, description in criteria_files.items():
+            prompt_file = prompts_path / f"{file_key}.txt"
+            
+            if prompt_file.exists():
+                with open(prompt_file, 'r', encoding='utf-8') as f:
+                    criteria[file_key] = {
+                        "name": description,
+                        "prompt": f.read().strip()
+                    }
+                logger.info(f"로드됨: {description}")
+            else:
+                logger.warning(f"누락: {prompt_file}")
+        
+        if len(criteria) != 8:
+            logger.warning(f"예상과 다른 기준 수: {len(criteria)}/8")
+        
+        return criteria
+
+    def _get_token_prices(self, model: str) -> Dict[str, float]:
+        """모델별 토큰 가격 반환 (1000토큰당 USD)"""
+        # 2025년 1월 기준 실제 OpenAI 가격
+        pricing = {
+            # GPT-5 시리즈 (2025년 1월 출시)
+            "gpt-5": {"input": 0.00125, "output": 0.01},        # $1.25/1M input, $10.00/1M output
+            "gpt-5-mini": {"input": 0.00025, "output": 0.002},  # $0.25/1M input, $2.00/1M output  
+            "gpt-5-nano": {"input": 0.00005, "output": 0.0004}, # $0.05/1M input, $0.40/1M output
+            
+            # 기존 모델들
+            "gpt-4o": {"input": 0.0030, "output": 0.0120},      # $3.00/1M input, $12.00/1M output
+            "gpt-4o-mini": {"input": 0.00015, "output": 0.0006}, # $0.15/1M input, $0.60/1M output
+            "gpt-4": {"input": 0.0030, "output": 0.0060},       # $3.00/1M input, $6.00/1M output
+            "gpt-3.5-turbo": {"input": 0.0015, "output": 0.002}  # $1.50/1M input, $2.00/1M output
+        }
+        
+        if model in pricing:
+            return pricing[model]
+        else:
+            logger.warning(f"알 수 없는 모델 {model}, GPT-5 가격 적용")
+            return pricing["gpt-5"]
+
+    def _calculate_cost(self, input_tokens: int, output_tokens: int) -> CostInfo:
+        """토큰 사용량 기반 비용 계산"""
+        input_cost = (input_tokens / 1000.0) * self.token_prices["input"]
+        output_cost = (output_tokens / 1000.0) * self.token_prices["output"]
+        total_cost = input_cost + output_cost
+        
+        return CostInfo(
+            input_tokens=input_tokens,
+            output_tokens=output_tokens,
+            input_cost=input_cost,
+            output_cost=output_cost,
+            total_cost=total_cost
+        )
+
+    def evaluate_document(self, document_content: str, document_name: str = "Unknown") -> DocumentEvaluation:
+        """단일 문서 평가"""
+        logger.info(f"문서 평가 시작: {document_name}")
+        start_time = time.time()
+        
+        evaluations = []
+        document_cost_info = CostInfo(0, 0, 0.0, 0.0, 0.0)
+        
+        for criterion_key, criterion_info in self.evaluation_criteria.items():
+            logger.info(f"  평가 중: {criterion_info['name']}")
+            
+            try:
+                result, cost_info = self._evaluate_single_criterion(
+                    document_content, 
+                    criterion_key,
+                    criterion_info
+                )
+                evaluations.append(result)
+                
+                # 비용 누적
+                document_cost_info.input_tokens += cost_info.input_tokens
+                document_cost_info.output_tokens += cost_info.output_tokens
+                document_cost_info.input_cost += cost_info.input_cost
+                document_cost_info.output_cost += cost_info.output_cost
+                document_cost_info.total_cost += cost_info.total_cost
+                
+                logger.info(f"  {criterion_info['name']}: {result.score}점 (${cost_info.total_cost:.4f})")
+                
+            except Exception as e:
+                logger.error(f"  {criterion_info['name']} 평가 실패: {e}")
+                # 실패 시 기본값으로 처리
+                result = EvaluationResult(
+                    criterion=criterion_key,
+                    score=0,
+                    rationale=f"평가 실패: {str(e)}",
+                    raw_response=""
+                )
+                evaluations.append(result)
+        
+        # 전체 비용 누적
+        self.total_cost_info.input_tokens += document_cost_info.input_tokens
+        self.total_cost_info.output_tokens += document_cost_info.output_tokens
+        self.total_cost_info.input_cost += document_cost_info.input_cost
+        self.total_cost_info.output_cost += document_cost_info.output_cost
+        self.total_cost_info.total_cost += document_cost_info.total_cost
+        
+        evaluation_time = time.time() - start_time
+        total_score = sum(e.score for e in evaluations) / len(evaluations) if evaluations else 0.0
+        
+        document_eval = DocumentEvaluation(
+            document_name=document_name,
+            document_content=document_content,
+            evaluations=evaluations,
+            total_score=total_score,
+            evaluation_time=evaluation_time,
+            cost_info=document_cost_info
+        )
+        
+        logger.info(f"{document_name} 평가 완료: 평균 {total_score:.2f}점 ({evaluation_time:.1f}초)")
+        
+        return document_eval
+
+    def _evaluate_single_criterion(self, document: str, criterion_key: str, 
+                                  criterion_info: Dict) -> Tuple[EvaluationResult, CostInfo]:
+        """단일 기준으로 문서 평가"""
+        
+        # 프롬프트 구성
+        evaluation_prompt = f"""{criterion_info['prompt']}
+
+---
+
+[Document to Evaluate]
+{document}
+
+---
+
+[Instructions]
+Please evaluate this document based on the criterion described above. 
+Provide your reasoning first, then give a score from 1 to 5.
+
+Format your response as:
+Rationale: [Your detailed reasoning here]
+Score: [1-5]
+"""
+        
+        try:
+            api_params = {
+                "model": self.model,
+                "messages": [
+                    {
+                        "role": "system", 
+                        "content": "You are an expert legal document evaluator. Always respond with valid JSON format exactly as requested."
+                    },
+                    {
+                        "role": "user", 
+                        "content": evaluation_prompt + "\n\nIMPORTANT: Response must be valid JSON only, no additional text or markdown formatting."
+                    }
+                ],
+                "response_format": {"type": "json_object"}  # JSON 강제
+            }
+            
+            response = self.client.chat.completions.create(**api_params)
+            
+            raw_response = response.choices[0].message.content
+            usage = response.usage
+            input_tokens = usage.prompt_tokens
+            output_tokens = usage.completion_tokens
+            
+            cost_info = self._calculate_cost(input_tokens, output_tokens)
+            
+            score, rationale = self._parse_evaluation_response(raw_response)
+            
+            evaluation_result = EvaluationResult(
+                criterion=criterion_key,
+                score=score,
+                rationale=rationale,
+                raw_response=raw_response
+            )
+            
+            return evaluation_result, cost_info
+            
+        except Exception as e:
+            logger.error(f"API 호출 실패 ({criterion_key}): {e}")
+            raise
+
+    def _parse_evaluation_response(self, response: str) -> Tuple[int, str]:
+        """평가 응답 파싱 (JSON 형태) - 개선된 버전"""
+        try:
+            import json
+            import re
+            
+            # 1단계: 전체 응답이 JSON인지 확인 (response_format 사용 시)
+            try:
+                data = json.loads(response.strip())
+                score = data.get('score', -1)
+                rationale = data.get('rationale', '')
+                
+                # 점수 유효성 검사
+                if isinstance(score, int) and 1 <= score <= 5:
+                    return score, rationale
+                else:
+                    logger.warning(f"유효하지 않은 점수: {score}")
+                    
+            except json.JSONDecodeError:
+                pass
+            
+            # 2단계: ```json ... ``` 블록에서 추출
+            json_match = re.search(r'```json\s*({[^}]*(?:{[^}]*}[^}]*)*})\s*```', response, re.DOTALL)
+            if json_match:
+                json_str = json_match.group(1)
+                try:
+                    data = json.loads(json_str)
+                    score = data.get('score', -1)
+                    rationale = data.get('rationale', '')
+                    
+                    if isinstance(score, int) and 1 <= score <= 5:
+                        return score, rationale
+                except json.JSONDecodeError:
+                    pass
+            
+            # 3단계: 가장 큰 JSON 객체 찾기
+            json_matches = re.findall(r'{[^{}]*(?:{[^{}]*}[^{}]*)*}', response, re.DOTALL)
+            for json_str in json_matches:
+                try:
+                    data = json.loads(json_str)
+                    if 'score' in data and 'rationale' in data:
+                        score = data.get('score', -1)
+                        rationale = data.get('rationale', '')
+                        
+                        if isinstance(score, int) and 1 <= score <= 5:
+                            return score, rationale
+                except json.JSONDecodeError:
+                    continue
+            
+            # 4단계: 텍스트에서 직접 추출
+            score_match = re.search(r'"?score"?\s*:\s*(\d+)', response, re.IGNORECASE)
+            rationale_match = re.search(r'"?rationale"?\s*:\s*"([^"]+)"', response, re.IGNORECASE | re.DOTALL)
+            
+            if score_match:
+                score = int(score_match.group(1))
+                rationale = rationale_match.group(1) if rationale_match else "추출된 근거 없음"
+                
+                if 1 <= score <= 5:
+                    return score, rationale
+            
+            # 5단계: 더 관대한 텍스트 파싱
+            # "Score: 4" 형태 찾기
+            score_match2 = re.search(r'[Ss]core\s*:\s*(\d+)', response)
+            if score_match2:
+                score = int(score_match2.group(1))
+                if 1 <= score <= 5:
+                    # rationale 찾기
+                    rationale_match2 = re.search(r'[Rr]ationale\s*:\s*(.+?)(?=[Ss]core|$)', response, re.DOTALL)
+                    if rationale_match2:
+                        rationale = rationale_match2.group(1).strip()
+                    else:
+                        # 전체 응답에서 첫 번째 문장 추출
+                        sentences = response.split('.', 2)
+                        rationale = sentences[0][:200] + "..."
+                    
+                    return score, rationale
+            
+            # 6단계: 숫자만 찾기
+            numbers = re.findall(r'\b[1-5]\b', response)
+            if numbers:
+                score = int(numbers[0])
+                # 전체 응답을 rationale로 사용
+                rationale = f"파싱 실패, 원본 응답: {response[:300]}..."
+                return score, rationale
+            
+            raise ValueError("JSON 파싱 완전 실패")
+            
+        except Exception as e:
+            logger.error(f"모든 JSON 파싱 방법 실패: {e}")
+            logger.error(f"원본 응답 (처음 500자): {response[:500]}")
+            
+            # 최종 fallback: 기존 텍스트 파싱
+            try:
+                score = 3  # 기본값
+                rationale = "파싱 실패로 인한 기본 평가"
+                
+                # 점수만이라도 추출 시도
+                score_nums = re.findall(r'\b[1-5]\b', response)
+                if score_nums:
+                    score = int(score_nums[0])
+                    
+                # 텍스트에서 근거 추출 시도
+                sentences = response.split('.')
+                if len(sentences) > 1:
+                    rationale = sentences[0][:200] + "..."
+                
+                return score, rationale
+                
+            except Exception as e2:
+                logger.error(f"최종 fallback도 실패: {e2}")
+                return 3, f"완전 파싱 실패: {response[:200]}..."
+
+    def evaluate_all_decisions(self, decisions_dir: Path = None) -> List[DocumentEvaluation]:
+        """모든 불송치결정서 평가"""
+        if decisions_dir is None:
+            decisions_dir = Path("./converted_texts/decisions")
+        
+        if not decisions_dir.exists():
+            raise FileNotFoundError(f"불송치결정서 디렉토리를 찾을 수 없습니다: {decisions_dir}")
+        
+        decision_files = list(decisions_dir.glob("*_Label.txt"))
+        
+        if not decision_files:
+            raise FileNotFoundError(f"불송치결정서 파일을 찾을 수 없습니다: {decisions_dir}")
+        
+        logger.info(f"{len(decision_files)}개 불송치결정서 평가 시작")
+        
+        all_evaluations = []
+        
+        for i, decision_file in enumerate(sorted(decision_files), 1):
+            logger.info(f"\n{'='*60}")
+            logger.info(f"진행률: {i}/{len(decision_files)} - {decision_file.name}")
+            logger.info(f"{'='*60}")
+            
+            # 파일 읽기
+            with open(decision_file, 'r', encoding='utf-8') as f:
+                content = f.read().strip()
+            
+            # 평가 실행
+            evaluation = self.evaluate_document(content, decision_file.stem)
+            all_evaluations.append(evaluation)
+            
+            # 중간 결과 저장
+            self._save_single_evaluation(evaluation)
+        
+        # 전체 결과 요약 저장
+        self._save_summary(all_evaluations)
+        
+        logger.info(f"\n총 비용: ${self.total_cost_info.total_cost:.4f}")
+        logger.info(f"   입력 토큰: {self.total_cost_info.input_tokens:,}개 (${self.total_cost_info.input_cost:.4f})")
+        logger.info(f"   출력 토큰: {self.total_cost_info.output_tokens:,}개 (${self.total_cost_info.output_cost:.4f})")
+        
+        return all_evaluations
+
+    def evaluate_model_outputs(self, model_outputs_dir: Path = None) -> Dict[str, List[DocumentEvaluation]]:
+        """모든 모델의 출력 결과 평가"""
+        if model_outputs_dir is None:
+            model_outputs_dir = Path("./model_outputs")
+        
+        if not model_outputs_dir.exists():
+            raise FileNotFoundError(f"모델 출력 디렉토리를 찾을 수 없습니다: {model_outputs_dir}")
+        
+        model_dirs = [d for d in model_outputs_dir.iterdir() if d.is_dir() and d.name.endswith('_output')]
+        
+        if not model_dirs:
+            raise FileNotFoundError(f"모델 출력 디렉토리를 찾을 수 없습니다: {model_outputs_dir}")
+        
+        logger.info(f"{len(model_dirs)}개 모델 출력 평가 시작")
+        
+        all_model_evaluations = {}
+        
+        for model_dir in sorted(model_dirs):
+            model_name = model_dir.name.replace('_output', '')
+            logger.info(f"\n{'='*60}")
+            logger.info(f"모델: {model_name}")
+            logger.info(f"{'='*60}")
+            
+            # 모델별 생성 파일들 찾기
+            generated_files = list(model_dir.glob("*_Generated.txt"))
+            
+            if not generated_files:
+                logger.warning(f"{model_name}: 생성된 파일이 없습니다.")
+                continue
+            
+            model_evaluations = []
+            
+            for generated_file in sorted(generated_files):
+                logger.info(f"평가 중: {generated_file.name}")
+                
+                # 파일 읽기
+                with open(generated_file, 'r', encoding='utf-8') as f:
+                    content = f.read().strip()
+                
+                if not content or len(content) < 50:
+                    logger.warning(f"내용이 너무 짧음: {generated_file.name}")
+                    continue
+                
+                # 평가 실행
+                evaluation = self.evaluate_document(content, f"{model_name}_{generated_file.stem}")
+                model_evaluations.append(evaluation)
+                
+                # 모델별 결과 저장
+                self._save_single_evaluation(evaluation)
+            
+            all_model_evaluations[model_name] = model_evaluations
+            
+            # 모델별 평균 점수
+            if model_evaluations:
+                avg_score = sum(e.total_score for e in model_evaluations) / len(model_evaluations)
+                logger.info(f" {model_name} 평균 점수: {avg_score:.2f}점 ({len(model_evaluations)}개 문서)")
+        
+        # 모델별 비교 결과 저장
+        self._save_model_comparison(all_model_evaluations)
+        
+        logger.info(f"\n 총 비용: ${self.total_cost_info.total_cost:.4f}")
+        
+        return all_model_evaluations
+
+    def evaluate_collected_decisions(self, collected_file: Path = None) -> List[DocumentEvaluation]:
+        """모아진 4개 불송치결정서 한번에 평가"""
+        if collected_file is None:
+            collected_file = Path("./converted_texts/all_decisions.txt")
+        
+        if not collected_file.exists():
+            # 4개 파일을 자동으로 모아서 생성
+            self._collect_all_decisions(collected_file)
+        
+        logger.info(f"모아진 불송치결정서 평가: {collected_file.name}")
+        
+        with open(collected_file, 'r', encoding='utf-8') as f:
+            content = f.read()
+        
+        # 개별 문서로 분리해서 평가
+        sections = content.split("="*60)
+        evaluations = []
+        
+        for i, section in enumerate(sections):
+            if section.strip():
+                section_name = f"collected_decision_{i+1}"
+                evaluation = self.evaluate_document(section.strip(), section_name)
+                evaluations.append(evaluation)
+                self._save_single_evaluation(evaluation)
+        
+        return evaluations
+
+    def _collect_all_decisions(self, output_file: Path):
+        """4개 불송치결정서를 하나의 파일로 모음"""
+        decisions_dir = Path("./converted_texts/decisions")
+        decision_files = list(decisions_dir.glob("*_Label.txt"))
+        
+        if not decision_files:
+            raise FileNotFoundError("불송치결정서 정답 파일을 찾을 수 없습니다.")
+        
+        logger.info(f" {len(decision_files)}개 불송치결정서를 모아서 저장: {output_file}")
+        
+        with open(output_file, 'w', encoding='utf-8') as out_f:
+            out_f.write("=" * 80 + "\n")
+            out_f.write("4개 불송치결정서 정답 데이터 모음\n")
+            out_f.write("=" * 80 + "\n\n")
+            
+            for i, decision_file in enumerate(sorted(decision_files), 1):
+                out_f.write(f"=" * 60 + "\n")
+                out_f.write(f"문서 {i}: {decision_file.stem}\n")
+                out_f.write(f"=" * 60 + "\n\n")
+                
+                with open(decision_file, 'r', encoding='utf-8') as in_f:
+                    content = in_f.read().strip()
+                    out_f.write(content)
+                    out_f.write("\n\n")
+        
+        logger.info(f"모음 파일 생성 완료: {output_file}")
+
+    def _save_single_evaluation(self, evaluation: DocumentEvaluation):
+        """단일 평가 결과 저장"""
+        result_file = self.results_path / f"{evaluation.document_name}_evaluation.json"
+        
+        # JSON 직렬화 가능한 형태로 변환
+        result_data = {
+            "document_name": evaluation.document_name,
+            "total_score": evaluation.total_score,
+            "evaluation_time": evaluation.evaluation_time,
+            "cost_info": {
+                "input_tokens": evaluation.cost_info.input_tokens,
+                "output_tokens": evaluation.cost_info.output_tokens,
+                "input_cost": evaluation.cost_info.input_cost,
+                "output_cost": evaluation.cost_info.output_cost,
+                "total_cost": evaluation.cost_info.total_cost
+            },
+            "evaluations": [
+                {
+                    "criterion": e.criterion,
+                    "criterion_name": self.evaluation_criteria[e.criterion]["name"],
+                    "score": e.score,
+                    "rationale": e.rationale,
+                    "raw_response": e.raw_response
+                }
+                for e in evaluation.evaluations
+            ]
+        }
+        
+        with open(result_file, 'w', encoding='utf-8') as f:
+            json.dump(result_data, f, ensure_ascii=False, indent=2)
+        
+        logger.info(f" 평가 결과 저장: {result_file.name}")
+
+    def _save_summary(self, evaluations: List[DocumentEvaluation]):
+        """전체 결과 요약 저장"""
+        summary_file = self.results_path / "evaluation_summary.json"
+        
+        summary_data = {
+            "evaluation_metadata": {
+                "model": self.model,
+                "total_documents": len(evaluations),
+                "evaluation_criteria": [
+                    {
+                        "key": key,
+                        "name": info["name"]
+                    }
+                    for key, info in self.evaluation_criteria.items()
+                ],
+                "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "total_cost_info": {
+                    "input_tokens": self.total_cost_info.input_tokens,
+                    "output_tokens": self.total_cost_info.output_tokens,
+                    "input_cost": self.total_cost_info.input_cost,
+                    "output_cost": self.total_cost_info.output_cost,
+                    "total_cost": self.total_cost_info.total_cost
+                }
+            },
+            "results": [
+                {
+                    "document_name": eval.document_name,
+                    "total_score": eval.total_score,
+                    "scores_by_criterion": {
+                        e.criterion: e.score for e in eval.evaluations
+                    },
+                    "cost_info": {
+                        "input_tokens": eval.cost_info.input_tokens,
+                        "output_tokens": eval.cost_info.output_tokens,
+                        "total_cost": eval.cost_info.total_cost
+                    }
+                }
+                for eval in evaluations
+            ],
+            "statistics": self._calculate_statistics(evaluations)
+        }
+        
+        with open(summary_file, 'w', encoding='utf-8') as f:
+            json.dump(summary_data, f, ensure_ascii=False, indent=2)
+        
+        logger.info(f" 요약 결과 저장: {summary_file.name}")
+
+    def _calculate_statistics(self, evaluations: List[DocumentEvaluation]) -> Dict:
+        """통계 계산"""
+        if not evaluations:
+            return {}
+        
+        # 각 기준별 점수 수집
+        criterion_scores = {}
+        for eval in evaluations:
+            for e in eval.evaluations:
+                if e.criterion not in criterion_scores:
+                    criterion_scores[e.criterion] = []
+                criterion_scores[e.criterion].append(e.score)
+        
+        # 통계 계산
+        stats = {
+            "overall": {
+                "mean_score": sum(e.total_score for e in evaluations) / len(evaluations),
+                "min_score": min(e.total_score for e in evaluations),
+                "max_score": max(e.total_score for e in evaluations)
+            },
+            "by_criterion": {}
+        }
+        
+        for criterion, scores in criterion_scores.items():
+            stats["by_criterion"][criterion] = {
+                "name": self.evaluation_criteria[criterion]["name"],
+                "mean": sum(scores) / len(scores),
+                "min": min(scores),
+                "max": max(scores)
+            }
+        
+        return stats
+
+    def _save_model_comparison(self, all_model_evaluations: Dict[str, List[DocumentEvaluation]]):
+        """모델별 비교 결과 저장"""
+        comparison_file = self.results_path / "model_comparison.json"
+        
+        model_stats = {}
+        for model_name, evaluations in all_model_evaluations.items():
+            if evaluations:
+                total_scores = [e.total_score for e in evaluations]
+                total_costs = [e.cost_info.total_cost for e in evaluations]
+                
+                # 각 기준별 점수 수집
+                criterion_scores = {}
+                for eval in evaluations:
+                    for e in eval.evaluations:
+                        if e.criterion not in criterion_scores:
+                            criterion_scores[e.criterion] = []
+                        criterion_scores[e.criterion].append(e.score)
+                
+                model_stats[model_name] = {
+                    "document_count": len(evaluations),
+                    "average_score": sum(total_scores) / len(total_scores),
+                    "min_score": min(total_scores),
+                    "max_score": max(total_scores),
+                    "total_cost": sum(total_costs),
+                    "average_cost_per_document": sum(total_costs) / len(total_costs),
+                    "scores_by_criterion": {
+                        criterion: {
+                            "mean": sum(scores) / len(scores),
+                            "min": min(scores),
+                            "max": max(scores)
+                        }
+                        for criterion, scores in criterion_scores.items()
+                    },
+                    "documents": [
+                        {
+                            "document_name": eval.document_name,
+                            "total_score": eval.total_score,
+                            "cost": eval.cost_info.total_cost
+                        }
+                        for eval in evaluations
+                    ]
+                }
+        
+        # 모델 순위
+        if model_stats:
+            ranked_models = sorted(
+                model_stats.items(), 
+                key=lambda x: x[1]["average_score"], 
+                reverse=True
+            )
+            
+            comparison_data = {
+                "evaluation_metadata": {
+                    "model": self.model,
+                    "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+                    "total_models": len(model_stats),
+                    "total_cost": self.total_cost_info.total_cost
+                },
+                "model_ranking": [
+                    {
+                        "rank": i + 1,
+                        "model_name": model_name,
+                        "average_score": stats["average_score"],
+                        "document_count": stats["document_count"],
+                        "total_cost": stats["total_cost"]
+                    }
+                    for i, (model_name, stats) in enumerate(ranked_models)
+                ],
+                "detailed_statistics": model_stats
+            }
+            
+            with open(comparison_file, 'w', encoding='utf-8') as f:
+                json.dump(comparison_data, f, ensure_ascii=False, indent=2)
+            
+            logger.info(f" 모델 비교 결과 저장: {comparison_file.name}")
+            
+            # 순위 출력
+            print(f"\n 모델 순위 (평균 점수 기준):")
+            for i, (model_name, stats) in enumerate(ranked_models[:5], 1):
+                print(f"  {i}. {model_name}: {stats['average_score']:.2f}점")
+
+def main():
+    """메인 실행 함수"""
+    import argparse
+    
+    parser = argparse.ArgumentParser(description="LLM-as-a-Judge 불송치결정서 품질 평가")
+    parser.add_argument(
+        "--model",
+        default="gpt-5-nano",
+        help="사용할 OpenAI 모델 (기본값: gpt-5-nano)"
+    )
+    parser.add_argument(
+        "--decisions-dir",
+        type=Path,
+        default="./converted_texts/decisions",
+        help="불송치결정서 디렉토리 경로"
+    )
+    parser.add_argument(
+        "--single-file",
+        type=Path,
+        help="단일 파일만 평가"
+    )
+    parser.add_argument(
+        "--model-outputs",
+        action="store_true",
+        help="모델 출력 결과들을 평가 (model_outputs/ 디렉토리)"
+    )
+    parser.add_argument(
+        "--collected-decisions",
+        action="store_true",
+        help="4개 불송치결정서를 모아서 한번에 평가"
+    )
+    parser.add_argument(
+        "--model-outputs-dir",
+        type=Path,
+        default="./model_outputs",
+        help="모델 출력 디렉토리 경로"
+    )
+    
+    args = parser.parse_args()
+    
+    try:
+        # LLM Judge 초기화
+        judge = LLMJudge(model=args.model)
+        
+        if args.single_file:
+            # 단일 파일 평가
+            logger.info(f"단일 파일 평가: {args.single_file}")
+            
+            if not args.single_file.exists():
+                logger.error(f"파일을 찾을 수 없습니다: {args.single_file}")
+                return 1
+            
+            with open(args.single_file, 'r', encoding='utf-8') as f:
+                content = f.read()
+            
+            evaluation = judge.evaluate_document(content, args.single_file.stem)
+            judge._save_single_evaluation(evaluation)
+            
+        elif args.model_outputs:
+            # 모델 출력 결과들 평가
+            logger.info("모델 출력 결과 평가 시작")
+            all_model_evaluations = judge.evaluate_model_outputs(args.model_outputs_dir)
+            
+            # 결과 출력
+            print(f"\n{'='*60}")
+            print(" 모델별 평가 완료 결과")
+            print(f"{'='*60}")
+            
+            for model_name, evaluations in all_model_evaluations.items():
+                if evaluations:
+                    avg_score = sum(e.total_score for e in evaluations) / len(evaluations)
+                    print(f"\n {model_name}: {avg_score:.2f}점 평균 ({len(evaluations)}개 문서)")
+                    
+        elif args.collected_decisions:
+            # 모아진 4개 불송치결정서 평가
+            logger.info("모아진 불송치결정서 평가 시작")
+            evaluations = judge.evaluate_collected_decisions()
+            
+            # 결과 출력
+            print(f"\n{'='*60}")
+            print(" 모아진 불송치결정서 평가 완료")
+            print(f"{'='*60}")
+            
+            for evaluation in evaluations:
+                print(f"\n {evaluation.document_name}: {evaluation.total_score:.2f}점")
+                
+        else:
+            # 전체 디렉토리 평가 (기본)
+            evaluations = judge.evaluate_all_decisions(args.decisions_dir)
+            
+            # 결과 출력
+            print(f"\n{'='*60}")
+            print(" 평가 완료 결과")
+            print(f"{'='*60}")
+            
+            for evaluation in evaluations:
+                print(f"\n {evaluation.document_name}: {evaluation.total_score:.2f}점 (${evaluation.cost_info.total_cost:.4f})")
+                for e in evaluation.evaluations:
+                    criterion_name = judge.evaluation_criteria[e.criterion]["name"]
+                    print(f"  • {criterion_name}: {e.score}점")
+        
+        print(f"\n 결과가 저장되었습니다: ./evaluation_results/")
+        
+    except KeyboardInterrupt:
+        logger.info("사용자에 의해 중단됨")
+        return 1
+    except Exception as e:
+        logger.error(f"실행 중 오류: {e}")
+        import traceback
+        traceback.print_exc()
+        return 1
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)
