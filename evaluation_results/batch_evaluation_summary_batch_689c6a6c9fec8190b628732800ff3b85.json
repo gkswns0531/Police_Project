@@ -1,0 +1,214 @@
+{
+  "evaluation_metadata": {
+    "batch_id": "batch_689c6a6c9fec8190b628732800ff3b85",
+    "method": "batch_api",
+    "model": "gpt-5",
+    "total_documents": 4,
+    "evaluation_criteria": [
+      {
+        "key": "accurate",
+        "name": "정확성 (Factual Accuracy & Completeness)"
+      },
+      {
+        "key": "clarity",
+        "name": "명료성 (Clarity)"
+      },
+      {
+        "key": "coherence",
+        "name": "일관성 (Coherence)"
+      },
+      {
+        "key": "completeness",
+        "name": "완전성 (Completeness)"
+      },
+      {
+        "key": "consistency",
+        "name": "일치성 (Consistency)"
+      },
+      {
+        "key": "neutrality",
+        "name": "중립성 (Neutrality)"
+      },
+      {
+        "key": "persuasiveness",
+        "name": "설득력 (Persuasiveness)"
+      },
+      {
+        "key": "validity",
+        "name": "유효성 (Validity)"
+      },
+      {
+        "key": "fluency",
+        "name": "유창성 (Fluency)"
+      },
+      {
+        "key": "correctness",
+        "name": "문법 정확성 (Grammatical Correctness)"
+      }
+    ],
+    "timestamp": "2025-08-13 19:39:06",
+    "batch_cost_info": {
+      "input_tokens": 62862,
+      "output_tokens": 147249,
+      "input_cost": 0.039288750000000004,
+      "output_cost": 0.736245,
+      "total_cost": 0.77553375,
+      "discount_applied": "50%"
+    }
+  },
+  "results": [
+    {
+      "document_name": "Case1_Label",
+      "total_score": 3.0,
+      "scores_by_criterion": {
+        "accurate": 3,
+        "clarity": 3,
+        "coherence": 3,
+        "completeness": 2,
+        "consistency": 4,
+        "neutrality": 4,
+        "persuasiveness": 3,
+        "validity": 3,
+        "fluency": 3,
+        "correctness": 2
+      },
+      "cost_info": {
+        "input_tokens": 15715,
+        "output_tokens": 36812,
+        "total_cost": 0.1938834375
+      }
+    },
+    {
+      "document_name": "Case2_Label",
+      "total_score": 3.1,
+      "scores_by_criterion": {
+        "accurate": 2,
+        "clarity": 3,
+        "coherence": 4,
+        "completeness": 2,
+        "consistency": 4,
+        "neutrality": 5,
+        "persuasiveness": 3,
+        "validity": 4,
+        "fluency": 2,
+        "correctness": 2
+      },
+      "cost_info": {
+        "input_tokens": 15715,
+        "output_tokens": 36812,
+        "total_cost": 0.1938834375
+      }
+    },
+    {
+      "document_name": "Case3_Label",
+      "total_score": 3.0,
+      "scores_by_criterion": {
+        "accurate": 3,
+        "clarity": 3,
+        "coherence": 4,
+        "completeness": 2,
+        "consistency": 3,
+        "neutrality": 5,
+        "persuasiveness": 2,
+        "validity": 4,
+        "fluency": 2,
+        "correctness": 2
+      },
+      "cost_info": {
+        "input_tokens": 15715,
+        "output_tokens": 36812,
+        "total_cost": 0.1938834375
+      }
+    },
+    {
+      "document_name": "Case4_Label",
+      "total_score": 2.3,
+      "scores_by_criterion": {
+        "accurate": 2,
+        "clarity": 2,
+        "coherence": 2,
+        "completeness": 2,
+        "consistency": 2,
+        "neutrality": 4,
+        "persuasiveness": 2,
+        "validity": 3,
+        "fluency": 2,
+        "correctness": 2
+      },
+      "cost_info": {
+        "input_tokens": 15715,
+        "output_tokens": 36812,
+        "total_cost": 0.1938834375
+      }
+    }
+  ],
+  "statistics": {
+    "overall": {
+      "mean_score": 2.85,
+      "min_score": 2.3,
+      "max_score": 3.1
+    },
+    "by_criterion": {
+      "accurate": {
+        "name": "정확성 (Factual Accuracy & Completeness)",
+        "mean": 2.5,
+        "min": 2,
+        "max": 3
+      },
+      "clarity": {
+        "name": "명료성 (Clarity)",
+        "mean": 2.75,
+        "min": 2,
+        "max": 3
+      },
+      "coherence": {
+        "name": "일관성 (Coherence)",
+        "mean": 3.25,
+        "min": 2,
+        "max": 4
+      },
+      "completeness": {
+        "name": "완전성 (Completeness)",
+        "mean": 2.0,
+        "min": 2,
+        "max": 2
+      },
+      "consistency": {
+        "name": "일치성 (Consistency)",
+        "mean": 3.25,
+        "min": 2,
+        "max": 4
+      },
+      "neutrality": {
+        "name": "중립성 (Neutrality)",
+        "mean": 4.5,
+        "min": 4,
+        "max": 5
+      },
+      "persuasiveness": {
+        "name": "설득력 (Persuasiveness)",
+        "mean": 2.5,
+        "min": 2,
+        "max": 3
+      },
+      "validity": {
+        "name": "유효성 (Validity)",
+        "mean": 3.5,
+        "min": 3,
+        "max": 4
+      },
+      "fluency": {
+        "name": "유창성 (Fluency)",
+        "mean": 2.25,
+        "min": 2,
+        "max": 3
+      },
+      "correctness": {
+        "name": "문법 정확성 (Grammatical Correctness)",
+        "mean": 2.0,
+        "min": 2,
+        "max": 2
+      }
+    }
+  }
+}
