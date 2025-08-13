@@ -1,11 +1,19 @@
 === 불송치결정서 생성 파이프라인 실행 결과 요약 ===
-실행 시간: 2025-08-13 06:02:45
+실행 시간: 2025-08-13 07:21:53
 
 ## GPT_OSS_120B
-  - 결과 없음
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 24,831 bytes
+  - Case2_Generated.txt: 11,127 bytes
+  - Case3_Generated.txt: 13,124 bytes
+  - Case4_Generated.txt: 13,362 bytes
 
 ## GPT_OSS_20B
-  - 결과 없음
+  - 출력 파일 수: 4
+  - Case1_Generated.txt: 26,943 bytes
+  - Case2_Generated.txt: 13,118 bytes
+  - Case3_Generated.txt: 19,863 bytes
+  - Case4_Generated.txt: 15,980 bytes
 
 ## LG_EXAONE_4_32B
   - 출력 파일 수: 4

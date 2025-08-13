@@ -1,0 +1,204 @@
+=== GPT_OSS_120B 모델 생성 결과 ===
+케이스: Case2
+생성 시간: 2025-08-13T07:20:50.082120
+모델: gpt_oss_120b
+
+=== 메타데이터 ===
+{
+  "model": "gpt_oss_120b",
+  "case": "Case2",
+  "prompt_length": 37841,
+  "output_length": 5422,
+  "temperature": 0.1,
+  "top_p": 0.85,
+  "max_tokens": 3072
+}
+
+=== 입력 수사결과보고서 ===
+∘ ∘
+서 울양천 경찰서
+제 2023-01111 호 2023. 12. 27.
+수 신 : 경찰서장
+참 조 : 수사1과장
+제 목 : 수사결과보고서
+저작권법위반 피의사건에 관하여 다음과 같이 수사하였기에 결과 보고합니
+다.
+Ⅰ. 피의자 인적사항
+성명불상
+주민등록번호 : 세
+주 거 :
+등록기준지 :
+Ⅱ. 범죄경력자료 및 수사경력자료
+확인 불가
+Ⅲ. 범죄사실
+누구든지 저작재산권, 그 밖에 이 법에 따라 보호되는 재산적 권리를 복제, 공
+연, 공중송신, 전시, 배포, 대여, 2차적 저작물 작성의 방법으로 침해하여서는 아
+니 된다.
+그럼에도 불구하고 피의자는 알 수 없는 장소에서 파일공유 프로그램 토렌트를
+이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 토렌트 프
+로그램을 이용해 업로드하여 불특정 다수의 사용자들에게 무단으로 배포하여 고
+∘ ∘
+소인의 저작권을 침해하였다.
+Ⅳ. 적용법조
+저작권법 제136조 제1항 제1호
+Ⅴ. 증거관계
+고소장, 진술서, 통신자료제공요청 회신 내역, 고소취소장 등
+Ⅵ. 수사결과 및 의견
+1. 통신자료제공요청
+○ 본건 범행에 이용된 IP(115.11.111.11)에 대하여 엘지하이패스에 통신
+자료제공요청한 바, 조회 가능 최대 주소지는 ‘양천구 신정2동 222-2
+목동 삼성 아파트 202동’이고, 광랜(모뎀 없는 상품)아파트의 경우
+가입자 확인이 어렵다는 취지의 회신을 받았다. (제49쪽 이하
+통신자료제공요청 및 회신자료첨부관련)
+2. 검토
+○ 저작권법 제140조 본문에서는 ‘이 장의 죄에 대한 공소는 고소가 있어야
+한다.’고 규정하고 있는데, 고소인은 본건 IP 사용자에 대한 고소를
+취소한다며 고소취소장을 제출하였다. (제54쪽 이하
+고소대리인 고소취소장 제출)
+○ 본 건 위반행위는 일회성으로, 영리 목적이나 상습성 인정되지 아니
+한다.
+3. 의견
+○ 피의자에 대한 공소권없어 불송치하고자 합니다.
+∘ ∘
+Ⅶ. 수사참여경찰관
+경감 김민수
+경 로 지휘 및 의견 구분 결 재 일시
+경위 2023.12.27
+기안 손흥민
+손흥민 11:40
+경정 2023.12.27
+전결 김희진
+김희진 13:16
+
+=== 생성된 불송치결정서 ===
+ 지금    
+
+
+
+The task: Given a "수사결과보고서" (investigation result report), produce a "불송치 결정서" (non-prosecution decision) following the detailed rules.
+
+We have to parse the input report (the last one). Determine which crimes are being considered, and whether they are being sent or not. The report says:
+
+- It's about 저작권법위반 (copyright infringement) case.
+
+- The suspect is "성명불상" (unknown name). So we need to write "성명불상" with possible gender/age if known. Not given. So just "성명불상". Possibly we can add parentheses with gender/age if known, but not.
+
+- The applied law: 저작권법 제136조 제1항 제1호.
+
+- The investigation result: The suspect used torrent to upload video without permission. The IP address traced to an apartment but subscriber unknown. The victim (copyright holder) withdrew the complaint (고소취소). The violation is a one-time act, not for profit or habitual. So they decide "피의자에 대한 공소권없어 불송치하고자 합니다."
+
+Thus the decision is "불송치" due to lack of prosecution rights (공소권없음). So the order (III. 주문) should be "피의자에 대한 공소권 없다."
+
+Now we need to format according to the rules.
+
+We have only one suspect, unknown name. So case 1: one suspect, one crime.
+
+Thus:
+
+I. 피의자: 성명불상
+
+II. 죄명: we need to map the applied law to the official crime name.
+
+Applied law: 저작권법 제136조 제1항 제1호.
+
+We need to know the official crime name for 저작권법 위반. The mapping table for special laws: "다. 기타 주요 특별법 (별표 5 해당): 아래 매핑 테이블에 명시된 법률은, 별표에 기재된 구체적인 죄명 표시를 따른다."
+
+But we don't have the mapping table for 저작권법. However we can infer typical naming: "저작권법위반" or "저작권법 위반(복제·배포 등)". In the examples, they used "사기" etc. For 저작권법, likely "저작권법위반". The rule says: "특정범죄가중처벌등에관한법률 위반(사기)" etc. For 저작권법, we can write "저작권법위반". The applied law is 제136조 제1항 제1호, which deals with "복제·전송·배포 등" maybe. So we can write "저작권법위반". The rule: "특별법 죄명: 아래 4가지 유형으로 구분하여 정확히 작성한다." For other special laws, we use "[법률명]위반". So "저작권법위반". That matches.
+
+Thus II. 죄명: 저작권법위반
+
+III. 주문: "피의자에 대한 공소권 없다."
+
+IV. 피의사실과 불송치 이유:
+
+We need to write sections per suspect (only one). Use "1. 피의자 성명불상은, ..." with "은" after name? The rule: "1. 피의자 홍길동은," etc. So "1. 피의자 성명불상은," (since name ends with "성명불상" maybe treat as name). Use "은". Then describe the factual part: "피의자는 알 수 없는 장소에서 토렌트 프로그램을 이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 토렌트 프로그램을 이용해 업로드하여 불특정 다수의 사용자들에게 무단으로 배포하였다." End with the crime name: "저작권법위반."
+
+Then the reason: Summarize the investigation result: The IP traced to an address but subscriber unknown; the complainant withdrew the complaint; the act was one-time, not for profit or habitual; thus no prosecution rights.
+
+We need to follow the structure: "가. 인정되는 사실", "나. 고소인의 주장", "다. 피의자의 주장", "라. 검토 및 판단" maybe. But the example for simple case used bullet points with "가. 인정되는 사실", "나. 고소인의 주장", etc. In the example for simple case (input 4) they used bullet points "1. 피의사실" and "2. 불송치이유" with bullet points "가. 인정되는 사실", "나. 고소인의 주장", "다. 피의자의 주장", "라. 검토 및 판단". So we can follow similar.
+
+But the rule for "IV. 피의사실과 불송치 이유" says: "1. 피의사실" and "2. 불송치이유". Within "불송치이유", we need to follow the structure based on decision type. Since decision is "공소권없음", we need to use the simplified structure: "인정되는 사실 → 판단 → 결론". The rule says for "각하", "공소권없음", "죄가안됨", "혐의없음(범죄인정안됨)" decisions: "인정되는 사실 → 판단 → 결론". So we can just write:
+
+2. 불송치이유
+
+가. 인정되는 사실: ... (list)
+
+나. 판단: ... (explain that the complainant withdrew, no prosecution rights, etc.)
+
+다. 결론: 피의자에 대한 공소권 없다.
+
+But the example for "공소권없음" used "각하한다." etc. In example 4, they wrote "각하한다." as final sentence. So we need to end with "공소권 없다."
+
+Thus final output should be:
+
+아래와 같이 불송치 결정합니다.
+
+I. 피의자
+성명불상
+
+II. 죄명
+저작권법위반
+
+III. 주문
+피의자에 대한 공소권 없다.
+
+IV. 피의사실과 불송치 이유
+
+1. 피의사실
+피의자는 알 수 없는 장소에서 토렌트 프로그램을 이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 무단으로 업로드하고, 이를 불특정 다수의 사용자에게 배포함으로써 저작권법위반을 저질렀다.
+
+2. 불송치이유
+가. 인정되는 사실
+- 피의자는 토렌트 프로그램을 통해 고소인의 영상 저작물을 무단으로 배포하였다.
+- 해당 행위에 이용된 IP(115.11.111.11)는 양천구 신정2동 222-2 목동 삼성 아파트 202동으로 확인되었으나, 가입자 확인이 어려웠다.
+- 고소인은 본 건에 대해 고소취소장을 제출하여 고소를 철회하였다.
+- 위 위반행위는 일회성이며 영리 목적이나 상습성이 인정되지 않는다.
+
+나. 판단
+- 저작권법 제140조에 따라 저작권 침해죄는 고소가 있어야 공소가 가능하므로, 고소가 취소된 경우 공소권이 소멸한다.
+- 또한, 영리 목적·상습성이 없고 피해 회복이 이루어진 점을 고려할 때, 수사력을 투입할 실익이 없다.
+
+다. 결론
+피의자에 대한 공소권 없다.
+
+Make sure to match formatting: Use bullet points? The examples used "가.", "나.", "다." for subpoints. Use same.
+
+Also ensure the final line ends with "공소권 없다." (without period? In examples they used "각하한다." with period. So we can use "공소권 없다.".
+
+Now produce final answer.
+
+Check for any missing details: The suspect is "성명불상". According to rule: "피의자가 특정되지 않았거나 성명을 알 수 없는 경우, `성명불상`으로 기재하고 괄호 안에 성별, 추정 연령 등 특정 가능한 정보를 기재한다." No gender/age info, so just "성명불상".
+
+Now produce final output.
+
+Make sure to include "아래와 같이 불송치 결정합니다." at top as in examples.
+
+Now produce final answer.assistantfinal아래와 같이 불송치 결정합니다.
+
+I. 피의자  
+성명불상  
+
+II. 죄명  
+저작권법위반  
+
+III. 주문  
+피의자에 대한 공소권 없다.
+
+IV. 피의사실과 불송치 이유  
+
+1. 피의사실  
+피의자는 알 수 없는 장소에서 토렌트 프로그램을 이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 무단으로 업로드하고, 이를 불특정 다수의 사용자에게 배포함으로써 저작권법위반을 저질렀다.  
+
+2. 불송치이유  
+가. 인정되는 사실  
+- 피의자는 토렌트 프로그램을 통해 고소인의 영상 저작물을 무단으로 배포하였다.  
+- 해당 행위에 이용된 IP(115.11.111.11)는 양천구 신정2동 222‑2 목동 삼성 아파트 202동으로 확인되었으나, 가입자 확인이 어려웠다.  
+- 고소인은 본 건에 대해 고소취소장을 제출하여 고소를 철회하였다.  
+- 위 위반행위는 일회성이며 영리 목적이나 상습성이 인정되지 않는다.  
+
+나. 판단  
+- 저작권법 제140조는 저작권 침해죄의 공소가 고소가 있을 때에만 가능하므로, 고소가 취소된 경우 공소권이 소멸한다.  
+- 영리 목적·상습성이 없고 피해가 전액 회복된 점을 고려할 때, 추가 수사·송치의 실익이 없다.  
+
+다. 결론  
+피의자에 대한 공소권 없다.

@@ -2,7 +2,7 @@
 
 """
 LLM-as-a-Judge 시스템
-불송치결정서 품질 평가를 위한 8개 기준 자동 평가
+불송치결정서 품질 평가를 위한 10개 기준 자동 평가
 """
 
 import os
@@ -93,7 +93,7 @@ class LLMJudge:
         logger.info(f"토큰 가격: Input ${self.token_prices['input']}/1K, Output ${self.token_prices['output']}/1K")
 
     def _load_evaluation_criteria(self) -> Dict[str, str]:
-        """8개 평가 기준 프롬프트 로드"""
+        """10개 평가 기준 프롬프트 로드"""
         prompts_path = Path("./prompts")
         
         if not prompts_path.exists():
@@ -108,7 +108,9 @@ class LLMJudge:
             "consistency": "일치성 (Consistency)",
             "neutrality": "중립성 (Neutrality)",
             "persuasiveness": "설득력 (Persuasiveness)",
-            "validity": "유효성 (Validity)"
+            "validity": "유효성 (Validity)",
+            "fluency": "유창성 (Fluency)",
+            "correctness": "문법 정확성 (Grammatical Correctness)"
         }
         
         for file_key, description in criteria_files.items():
@@ -124,8 +126,8 @@ class LLMJudge:
             else:
                 logger.warning(f"누락: {prompt_file}")
         
-        if len(criteria) != 8:
-            logger.warning(f"예상과 다른 기준 수: {len(criteria)}/8")
+        if len(criteria) != 10:
+            logger.warning(f"예상과 다른 기준 수: {len(criteria)}/10")
         
         return criteria
 
