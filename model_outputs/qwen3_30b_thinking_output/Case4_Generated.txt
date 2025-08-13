@@ -1,0 +1,187 @@
+=== QWEN3_30B_THINKING 모델 생성 결과 ===
+케이스: Case4
+생성 시간: 2025-08-13T05:02:00.537222
+모델: qwen3_30b_thinking
+
+=== 메타데이터 ===
+{
+  "model": "qwen3_30b_thinking",
+  "case": "Case4",
+  "prompt_length": 39087,
+  "output_length": 8445,
+  "temperature": 0.1,
+  "top_p": 0.85,
+  "max_tokens": 3072
+}
+
+=== 입력 수사결과보고서 ===
+서 울양천 경찰서
+제 2025-04444 호 2025. 6. 30.
+수 신 : 경찰서장
+참 조 : 수사1과장
+제 목 : 수사결과보고서
+편의시설부정이용 피의사건에 관하여 다음과 같이 수사하였기에 결과 보고
+합니다.
+Ⅰ. 피의자 인적사항
+이만수 무직
+주민등록번호 : 910320-1000111 34세
+주 거 : 서울 양천구 목동동로 10 , 1012호
+등록기준지 :
+Ⅱ. 범죄경력자료 및 수사경력자료
+해당 자료 없음
+Ⅲ. 범죄사실
+피의자는 2024. 10. 7. 23시경 서울 양천구 목동북로 211에 위치한 출하빌딩 야외부설
+주차장에서 위 34루5423 차량을 운전하여 선행 차량의 뒤에 바짝 붙어 주차 차단기가
+내려오기 전에 출차하는 방법으로 주차요금 3만원 상당의 지급을 면한 것을 비롯하여
+범죄일람표와 같이 까지 7회에 걸쳐 같은 방법으로 주차요금 합계 19만원 상당의 지급
+을 면하였다.
+범죄일람표
+연번 일시 입차시간 출차시간 미납요금
+1 2024. 10. 7. 23:03 미상 3만원
+2 2024. 12. 31. 11:54 미상 3만원
+3 2025. 1. 8. 10:04 미상 3만원
+4 2025. 1. 8. 19:20 미상 3만원
+5 2025. 1. 10. 10:24 17:56 3만원
+6 2025. 1. 13. 12:00 미상 3만원
+7 2025. 1. 15. 16:14 17:57 1만원
+합계 19만원
+Ⅳ. 적용법조
+형법 제348조의2
+Ⅴ. 증거관계
+고소장, 추가진술서, CCTV영상, 차량입출차기록, 피의자신문조서, 수사
+보고서 등
+Ⅵ. 수사결과 및 의견
+1. 인정되는 사실
+- 피의자가 범죄일람표 연번 5.과 7.번 기재와 같은 일시에 34루5423 차
+량을 운전하여 선행 차량의 뒤에 바짝 붙어 주차 차단기가 내려오기 전에
+출차하는 방법으로 주차요금을 면한 사실은 인정된다.
+(제24쪽 이하 피의자신문조서, 제31쪽 CCTV영상, 제36쪽 입
+출차기록)
+2. 쟁점
+- 피의자가 범죄일람표 연번 1.~4.과 6.번 기재와 같은 일시에 34루5423
+차량을 운전하여 선행 차량의 뒤에 바짝 붙어 주차 차단기가 내려오기 전
+에 출차하는 방법으로 주차요금을 면한 사실이 있는지 여부
+3. 고소인 주장
+- 고소인은 무인주차정산기 및 주차관제시스템을 사용하고 있고, 정상
+적으로 결제를 하게 되면 결제내용이 PC화면에 나오게 되는데, 꼬리
+물기 방식으로 출차를 하게되면 출차시각이 입차시각과 동일하게 기록
+되거나 결제정보가 없는 것으로 기록되며, 피의자는 상습적으로 본건
+주차장이 있는 건물의 헬스장 이용객으로서 범죄일람표 기재와 같이
+꼬리물기 방식으로 출차를 하여 주차요금을 면했다고 진술하였고, (제
+4쪽 고소장, 제33쪽 추가 진술서)
+본건 차량의 입출차기록(제36쪽)과 꼬리물기 출차 영상(제11쪽, 제31
+쪽)을 제출하였다.
+4. 피의자 주장
+- 1회 조사에서 피의자는 범죄일람표 6.기재와 관련하여 2025. 1. 13. 12
+시경 입차 한 후 14:30경 다시 나갔으며 당시에는 꼬리 물기 방식으로
+출차하였는지에 대해서는 기억이 나지 않는다고 주장하였고(제22쪽 피
+의자신문조서), 2회 조사에서 피의자는 범죄일람표 연번 1.~4.기재 내
+역과 관련하여는 기억이 나지 않는다는 취지로 주장하였다.(제41쪽 피
+의자신문조서)
+5. 검토 및 판단
+- 피의자는 범죄일람표 5.과 7.기재 내역에 대하여는 꼬리물기 방식으로
+출차한 사실에 대하여 인정하고, 범죄일람표 1.~4.과 6. 기재 내역과 관
+련하여 꼬리물기 방식으로 출차한 사실에 대하여는 기억이 나지 않는
+다는 취지로 주장하는 상황에서, 고소인은 범죄일람표 1.~4.과 6. 기재
+내역과 관련하여는 시스템상에서 기록되는 입출차 기록만 제출하였고,
+범죄일람표 5.과 7.기재 내역과 관련한 2025. 1. 10.과 2025. 1. 15.자
+CCTV영상만 제출한 점, 피의자가 꼬리물기 방식으로 출차하는 시간에
+대해서 특정하지 못하는 점 등으로 보아 범죄일람표 1.~4.과 6. 기재 내역
+과 관련하여는 피의자가 선행 차량의 뒤에 바짝 붙어 주차 차단기가 내려
+오기 전에 출차하는 방법으로 주차요금을 면하였다고 볼 증거가 부족하다
+고 판단된다.
+6. 의견
+- 범죄일람표 연번 5.과 7. 기재와 관련하여는 피의자의 범죄혐의 인정
+되어 송치(불구속)하고자하고, 범죄일람표 1.~4.과 6. 기재와 관련하여는
+증거불충분하여 불송치(혐의없음)하고자 합니다.
+Ⅶ. 수사참여경찰관
+순경 정발장, 백희운
+경 로 지휘 및 의견 구분 결 재 일시
+경위 2025.06.30.
+기안 손흥민
+손흥민 17:53
+경감 2025.07.01.
+검토 주하지
+주하지 09:52
+경정 2025.07.01.
+전결 송주희
+송주희 10:52
+
+=== 생성된 불송치결정서 ===
+ (예시: output_1, output_2, output_3, output_4, output_5)
+
+Okay, let's tackle this. I need to create a "불송치결정서" based on the provided "수사결과보고서" from Seoul Yangcheon Police Station. First, I'll go through the user's instructions carefully to make sure I follow all the rules.
+
+The main task is to convert the "수사결과보고서" into a "불송치결정서" following specific guidelines. The key points are: only include the charges that are decided as "불송치" (not to be prosecuted), exclude any charges that are to be prosecuted. The document must be in Korean, structured into four main sections: I. 피의자, II. 죄명, III. 주문, IV. 피의사실과 불송치 이유.
+
+Looking at the input report, the case is about "편의시설부정이용" (unauthorized use of facilities) under Article 348-2 of the Criminal Code. The suspect, Lee Man-su, is accused of avoiding parking fees 7 times, totaling 190,000 won. However, the investigation found that for 5 instances (entries 1-4 and 6), there's insufficient evidence, but entries 5 and 7 have sufficient evidence, so those will be prosecuted. The rest (1-4,6) are to be "불송치" (not prosecuted) due to insufficient evidence.
+
+So, the "불송치결정서" should only include the charges that are not being prosecuted, which are entries 1-4 and 6. But wait, the user's example outputs show that when multiple charges are involved, they list all the charges under "II. 죄명" in order of severity. However, in this case, all charges are under the same article (348-2), so they should be listed as one charge. Wait, but the report says "편의시설부정이용" as the charge, so it's a single charge. But the report mentions 7 instances, but only 2 are prosecuted, the rest are not. However, the "불송치" applies to the instances where evidence is insufficient. But the charge is the same, so the 죄명 would still be "편의시설부정이용" as a single charge, but the decision is for the specific instances with insufficient evidence.
+
+Wait, the user's instructions say that for "불송치" cases, only the charges that are decided as not to be prosecuted should be included. So even though there are multiple instances, the charge is the same, so it's listed once. The examples like output_3 show that when multiple charges are involved (e.g., 사기, 횡령, 배임), they list each. But here, it's the same charge, so it's just one entry under II. 죄명.
+
+Wait, looking at the input report, the "적용법조" is 형법 제348조의2, which is "편의시설부정이용". The report states that for entries 1-4 and 6, evidence is insufficient, so those instances are not prosecuted. But the charge itself is the same. So in the 불송치결정서, the 죄명 would be "편의시설부정이용" as a single charge, and the 주문 would state that for those instances, it's not prosecuted.
+
+Wait, but the examples show that when there are multiple charges (like 사기, 횡령), they list each. But here, it's the same charge, so it's just one. So II. 죄명 should be "편의시설부정이용".
+
+Now, checking the structure:
+
+I. 피의자: Since it's one suspect, just the name. The report says "이만수" as the suspect, so I. 피의자 should be "이만수".
+
+II. 죄명: The charge is "편의시설부정이용" under Article 348-2. The user's rules say to use the official charge name. The input report lists "편의시설부정이용" as the charge, so that's correct.
+
+III. 주문: The report says for entries 1-4 and 6, it's "증거불충분하여 불송치(혐의없음)". So the 주문 should be "피의자는 증거 불충분하여 혐의 없다." But since it's a single charge, it's straightforward.
+
+IV. 피의사실과 불송치 이유: Need to detail the facts and the reason for not prosecuting. The report states that for entries 1-4 and 6, the evidence is insufficient. The reason is that the suspect didn't admit to those instances, and the evidence (like CCTV) only covers entries 5 and 7. So the 불송치 이유 should explain that for those specific instances, there's no sufficient evidence.
+
+Wait, the user's examples show that in IV, they list each suspect's facts and reasons. Since there's only one suspect, it's "1. 피의자 이만수는," followed by the facts and reasons.
+
+Looking at the input report's "수사결과 및 의견" section 5: "범죄일람표 1.~4.과 6. 기재 내역과 관련하여는 피의자가 선행 차량의 뒤에 바짝 붙어 주차 차단기가 내려오기 전에 출차하는 방법으로 주차요금을 면하였다고 볼 증거가 부족하다고 판단된다."
+
+So the reason is insufficient evidence for those entries.
+
+Now, structuring IV:
+
+1. 피의사실: Summarize the facts for the instances that are not prosecuted. But the report says the suspect admitted to entries 5 and 7, but not the others. So for the 불송치 part, the facts would be that the suspect allegedly avoided payment in those instances, but evidence is lacking.
+
+Wait, the "피의사실" should state the facts as per the charge. But since the charge is the same, it's the act of avoiding payment via tailgating. However, the report specifies that for entries 1-4 and 6, the evidence is insufficient, so the 피의사실 should mention those instances but note that evidence is lacking.
+
+Wait, in the examples, like output_3, the 피의사실 lists the facts for the charge, and then the 불송치 이유 explains why it's not prosecuted. So here, the 피의사실 would state that the suspect used the tailgating method to avoid payment for those instances, but the evidence is insufficient.
+
+Wait, the user's instruction says: "피의사실은 사실관계의 요점을 간략하게 요약한다. ... 문장의 마지막은 'II. 죄명'에서 확정한 죄명으로 종결한다."
+
+So for the 피의사실, it should end with the charge name. So for example, "피의자는 2024. 10. 7. 23시경 ... 편의시설부정이용."
+
+But since the specific instances (1-4,6) have insufficient evidence, the 피의사실 should mention those instances but note that evidence is lacking. Wait, no. The 피의사실 should state the facts as alleged, but the 불송치 이유 explains why it's not prosecuted.
+
+Wait, in the input report, the "범죄사실" section lists all 7 instances, but the investigation found that only 2 have sufficient evidence. So for the 불송치결정서, the 피의사실 should refer to the instances that are being considered for 불송치, i.e., 1-4 and 6. But the way it's written in the examples, like output_3, the 피의사실 lists the facts for the charge, and the 불송치 이유 explains why it's not prosecuted.
+
+So for this case, the 피의사실 would be: "피의자는 2024. 10. 7. 23시경부터 2025. 1. 15.까지 7회에 걸쳐 출하빌딩 야외주차장에서 차량을 운전하여 선행 차량 뒤에 바짝 붙어 주차 차단기가 내려오기 전 출차하는 방법으로 주차요금을 면한 사실이 있으나, 범죄일람표 1.~4. 및 6. 기재의 5회에 대한 증거가 부족하여 편의시설부정이용."
+
+Wait, but the 죄명 is "편의시설부정이용", so the sentence should end with that. So the 피의사실 should be: "피의자는 2024. 10. 7. 23시경부터 2025. 1. 15.까지 7회에 걸쳐 출하빌딩 야외주차장에서 차량을 운전하여 선행 차량 뒤에 바짝 붙어 주차 차단기가 내려오기 전 출차하는 방법으로 주차요금을 면한 사실이 있으나, 범죄일람표 1.~4. 및 6. 기재의 5회에 대한 증거가 부족하여 편의시설부정이용."
+
+But the examples show that the 피의사실 ends with the charge name. So the last part should be "편의시설부정이용." So the sentence structure is: [facts] ... 편의시설부정이용.
+
+Wait, in output_1, it's "피의자는 2022. 12. 15.경 (주)알파상사의 경리과장으로 근무하며 업무상 보관하던 회사 자금 1,000만 원을 개인적인 용도로 임의 사용하여 업무상횡령." So the charge name is at the end.
+
+So here, it should be: "피의자는 2024. 10. 7. 23시경부터 2025. 1. 15.까지 7회에 걸쳐 출하빌딩 야외주차장에서 차량을 운전하여 선행 차량 뒤에 바짝 붙어 주차 차단기가 내려오기 전 출차하는 방법으로 주차요금을 면한 사실이 있으나, 범죄일람표 1.~4. 및 6. 기재의 5회에 대한 증거가 부족하여 편의시설부정이용."
+
+Wait, but the charge is the same for all, so the fact is that he did it multiple times, but for some instances, evidence is lacking. So the 피의사실 should state the general fact, and the 불송치 이유 explains that for specific instances, evidence is insufficient.
+
+But the user's instruction says: "피의사실은 사실관계의 요점을 간략하게 요약한다." So the key point is that he used the tailgating method to avoid payment, and the charge is 편의시설부정이용. The specific instances with insufficient evidence are part of the reason, not the fact.
+
+Wait, looking at output_3, the 피의사실 for 사기 is: "피의자는 2023. 10. 15.경 레스토랑 2호점 개설 명목으로 고소인 이지훈을 기망하여, 변제할 의사나 능력 없이 1억 5,000만 원을 교부받아 이를 편취하여 사기."
+
+So it's the general fact, not listing each instance. So here, the 피의사실 should be: "피의자는 2024. 10. 7. 23시경부터 2025. 1. 15.까지 출하빌딩 야외주차장에서 차량을 운전하여 선행 차량 뒤에 바짝 붙어 주차 차단기가 내려오기 전 출차하는 방법으로 주차요금을 면한 사실이 있으나, 범죄일람표 1.~4. 및 6. 기재의 5회에 대한 증거가 부족하여 편의시설부정이용."
+
+Wait, but the "편의시설부정이용" is the charge, so the sentence should end with that. So the correct structure is: [facts] ... 편의시설부정이용.
+
+So the sentence would be: "피의자는 2024. 10. 7. 23시경부터 2025. 1. 15.까지 출하빌딩 야외주차장에서 차량을 운전하여 선행 차량 뒤에 바짝 붙어 주차 차단기가 내려오기 전 출차하는 방법으로 주차요금을 면한 사실이 있으나, 범죄일람표 1.~4. 및 6. 기재의 5회에 대한 증거가 부족하여 편의시설부정이용."
+
+But the "편의시설부정이용" is the charge, so it's correct.
+
+Now, for the 불송치 이유, the report states that the suspect didn't admit to those instances, and the evidence (CCTV) only covers 5 and 7. So the reason is insufficient evidence.
+
+Following the example structure, the 불송치 이유 should have sections like "가. 인정되는 사실", "나. 고소인 주장", "다. 피의자 주장", "라. 검토 및 판단", "마. 결론".
+
+But the user's instruction says that for "증

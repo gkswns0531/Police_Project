@@ -1,0 +1,302 @@
+=== QWEN3_30B_THINKING 모델 생성 결과 ===
+케이스: Case2
+생성 시간: 2025-08-13T05:00:09.510045
+모델: qwen3_30b_thinking
+
+=== 메타데이터 ===
+{
+  "model": "qwen3_30b_thinking",
+  "case": "Case2",
+  "prompt_length": 37841,
+  "output_length": 8064,
+  "temperature": 0.1,
+  "top_p": 0.85,
+  "max_tokens": 3072
+}
+
+=== 입력 수사결과보고서 ===
+∘ ∘
+서 울양천 경찰서
+제 2023-01111 호 2023. 12. 27.
+수 신 : 경찰서장
+참 조 : 수사1과장
+제 목 : 수사결과보고서
+저작권법위반 피의사건에 관하여 다음과 같이 수사하였기에 결과 보고합니
+다.
+Ⅰ. 피의자 인적사항
+성명불상
+주민등록번호 : 세
+주 거 :
+등록기준지 :
+Ⅱ. 범죄경력자료 및 수사경력자료
+확인 불가
+Ⅲ. 범죄사실
+누구든지 저작재산권, 그 밖에 이 법에 따라 보호되는 재산적 권리를 복제, 공
+연, 공중송신, 전시, 배포, 대여, 2차적 저작물 작성의 방법으로 침해하여서는 아
+니 된다.
+그럼에도 불구하고 피의자는 알 수 없는 장소에서 파일공유 프로그램 토렌트를
+이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 토렌트 프
+로그램을 이용해 업로드하여 불특정 다수의 사용자들에게 무단으로 배포하여 고
+∘ ∘
+소인의 저작권을 침해하였다.
+Ⅳ. 적용법조
+저작권법 제136조 제1항 제1호
+Ⅴ. 증거관계
+고소장, 진술서, 통신자료제공요청 회신 내역, 고소취소장 등
+Ⅵ. 수사결과 및 의견
+1. 통신자료제공요청
+○ 본건 범행에 이용된 IP(115.11.111.11)에 대하여 엘지하이패스에 통신
+자료제공요청한 바, 조회 가능 최대 주소지는 ‘양천구 신정2동 222-2
+목동 삼성 아파트 202동’이고, 광랜(모뎀 없는 상품)아파트의 경우
+가입자 확인이 어렵다는 취지의 회신을 받았다. (제49쪽 이하
+통신자료제공요청 및 회신자료첨부관련)
+2. 검토
+○ 저작권법 제140조 본문에서는 ‘이 장의 죄에 대한 공소는 고소가 있어야
+한다.’고 규정하고 있는데, 고소인은 본건 IP 사용자에 대한 고소를
+취소한다며 고소취소장을 제출하였다. (제54쪽 이하
+고소대리인 고소취소장 제출)
+○ 본 건 위반행위는 일회성으로, 영리 목적이나 상습성 인정되지 아니
+한다.
+3. 의견
+○ 피의자에 대한 공소권없어 불송치하고자 합니다.
+∘ ∘
+Ⅶ. 수사참여경찰관
+경감 김민수
+경 로 지휘 및 의견 구분 결 재 일시
+경위 2023.12.27
+기안 손흥민
+손흥민 11:40
+경정 2023.12.27
+전결 김희진
+김희진 13:16
+
+=== 생성된 불송치결정서 ===
+ (예시: output_1, output_2, output_3, output_4, output_5)
+
+Okay, let's tackle this. I need to convert the given investigation report into a "불송치결정서" following the specified rules. First, I'll go through the input document carefully.
+
+The input is a report from Seoul Yangcheon Police Station about a copyright infringement case. The key points are:
+
+- **I. 피의자 인적사항**: 성명불상 (name unknown), no address or registration details.
+- **II. 범죄경력자료**: 확인 불가 (unconfirmed).
+- **III. 범죄사실**: The suspect used torrent to upload the plaintiff's video "비공식작전" without permission, distributing it to the public. The report mentions "알 수 없는 장소에서" (unknown location), so the suspect's identity isn't known.
+- **IV. 적용법조**: 저작권법 제136조 제1항 제1호.
+- **V. 증거관계**: Includes complaint, statements, communication data, and a withdrawal of complaint.
+- **VI. 수사결과 및 의견**: 
+  - They requested communication data for IP 115.11.111.11, which points to a specific apartment but can't confirm the user (since it's a LAN without modem).
+  - The plaintiff withdrew the complaint (고소취소장), so according to Article 140 of the Copyright Act, prosecution requires a complaint. Since the complaint was withdrawn, there's no public prosecution.
+  - The violation was a one-time act, not for profit or habitual.
+  - Conclusion: No public prosecution (공소권없음).
+
+Now, applying the conversion rules.
+
+**I. 피의자**: Since the name is unknown, it should be "성명불상" with gender and age if possible. The report doesn't specify, so just "성명불상".
+
+**II. 죄명**: The applicable law is 저작권법 제136조 제1항 제1호. The rule says for special laws, if it's not in the specified tables, use [법률명]위반. Here, it's Copyright Act, so the charge should be "저작권법위반". The rule also says to use the official name. The report mentions "저작권법위반", so that's correct. Since it's a single charge, no need for multiple symbols.
+
+**III. 주문**: The report states "피의자에 대한 공소권없어 불송치하고자 합니다." So the order should be "피의자에 대한 공소권 없다."
+
+**IV. 피의사실과 불송치 이유**:
+- **피의사실**: Summarize the facts. The suspect used torrent to upload the plaintiff's video without permission, distributing it to the public. The report says "고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 토렌트 프로그램을 이용해 업로드하여 불특정 다수의 사용자들에게 무단으로 배포하여 고소인의 저작권을 침해하였다." So the fact is: uploaded the plaintiff's video via torrent without permission, distributing to the public, infringing copyright.
+- **불송치이유**: The plaintiff withdrew the complaint (고소취소장), and Article 140 of the Copyright Act requires a complaint for prosecution. Since the complaint was withdrawn, there's no basis for prosecution. Also, it's a one-time act, not for profit or habitual. The reason is "공소권 없음" because the complaint was withdrawn.
+
+Check the cases:
+- Case 1: One suspect, one charge. So I. 피의자 is "성명불상", II. 죄명 is "저작권법위반".
+
+For IV. 피의사실, the report says "피의자는 알 수 없는 장소에서 파일공유 프로그램 토렌트를 이용하여 고소인의 영상 저작물인 ‘비공식작전’을 고소인의 허락 없이 토렌트 프로그램을 이용해 업로드하여 불특정 다수의 사용자들에게 무단으로 배포하여 고소인의 저작권을 침해하였다." So the fact should be summarized as: "피의자는 고소인의 영상 저작물 '비공식작전'을 토렌트 프로그램을 이용해 무단으로 업로드하여 불특정 다수에게 배포하여 저작권을 침해."
+
+For 불송치이유, the report states that the plaintiff withdrew the complaint, so the prosecution can't proceed. The reason is "공소권 없다" because the complaint was withdrawn. The structure should follow the rules: for 공소권없음, use "인정되는 사실 → 판단 → 결론".
+
+So:
+- 인정되는 사실: The plaintiff withdrew the complaint (고소취소장 제출).
+- 판단: According to Copyright Act Article 140, prosecution requires a complaint. Since the complaint was withdrawn, there's no basis for prosecution.
+- 결론: 공소권 없다.
+
+Check the examples. In output_1, for 공소권없음, they used "공소권 없다." So the conclusion should be "공소권 없다."
+
+Now, check if there are multiple charges. No, only one charge: 저작권법위반.
+
+Also, the suspect is unknown, so "성명불상" without age/gender.
+
+Make sure to follow the structure exactly as in the examples.
+
+Let me draft:
+
+I. 피의자
+성명불상
+
+II. 죄명
+저작권법위반
+
+III. 주문
+피의자에 대한 공소권 없다.
+
+IV. 피의사실과 불송치 이유
+
+1. 피의사실
+피의자는 고소인의 영상 저작물 '비공식작전'을 토렌트 프로그램을 이용해 무단으로 업로드하여 불특정 다수에게 배포하여 저작권법위반.
+
+2. 불송치이유
+1) 인정되는 사실
+고소인은 본 건에 대한 고소를 취소하며 고소취소장을 제출한 사실은 인정된다.
+
+2) 판단
+저작권법 제140조에 따라, 본 건의 저작권법위반 죄에 대한 공소는 고소가 있어야 하며, 고소인이 고소를 취소한 이상 공소권이 소멸되었다.
+
+3) 결론
+공소권 없다.
+
+Wait, the example output_1 for 공소권없음 used "공소권 없다." as the conclusion. So the last line should be "공소권 없다."
+
+In the input, the report says "피의자에 대한 공소권없어 불송치하고자 합니다." So the order is "피의자에 대한 공소권 없다."
+
+Check the few-shot examples. In output_1, the order is "피의자에 대한 공소권 없다." So that's correct.
+
+Also, in the 피의사실, the example output_1 ends with the charge name. So "저작권법위반" at the end.
+
+In the input, the charge is "저작권법위반", so the fact should end with that.
+
+Now, check the structure for IV. The example output_1 has:
+
+1. 피의사실
+피의자는 ... 저작권법위반.
+
+2. 불송치이유
+... 공소권 없다.
+
+So the fact ends with the charge name.
+
+In the input, the charge is "저작권법위반", so the fact should be "피의자는 ... 저작권법위반."
+
+Also, the report mentions "저작권법 제136조 제1항 제1호", but the charge name is "저작권법위반" as per the rules.
+
+Check the rules: for special laws not in the tables, use [법률명]위반. Here, it's Copyright Act, so "저작권법위반".
+
+Yes.
+
+Now, check if the charge should have any additional terms. The rule says for special laws, if it's not in the specific tables (like specific economic crimes), use [법률명]위반. Since Copyright Act isn't listed in the tables provided, it's "저작권법위반".
+
+So the charge is correct.
+
+Now, the 불송치이유 structure. For 공소권없음, the example uses "인정되는 사실 → 판단 → 결론".
+
+In output_1, the reason was:
+
+본 고소 사실은 ... 공소권 없다.
+
+But in the input, the reason is that the complaint was withdrawn. So:
+
+1) 인정되는 사실: 고소인이 고소를 취소함.
+
+2) 판단: 저작권법 제140조에 따라 공소는 고소가 있어야 하므로, 고소 취소로 공소권 소멸.
+
+3) 결론: 공소권 없다.
+
+So the draft should follow that.
+
+Also, the report says "본 건 위반행위는 일회성으로, 영리 목적이나 상습성 인정되지 아니한다." But since the complaint was withdrawn, the main reason is the withdrawal, not the one-time nature. So the key point is the withdrawal.
+
+Now, write it out.
+
+Check the example output_4 for "고소를 각하" which is different. Here it's 공소권없음.
+
+So the final output should be:
+
+I. 피의자
+성명불상
+
+II. 죄명
+저작권법위반
+
+III. 주문
+피의자에 대한 공소권 없다.
+
+IV. 피의사실과 불송치 이유
+
+1. 피의사실
+피의자는 고소인의 영상 저작물 '비공식작전'을 토렌트 프로그램을 이용해 무단으로 업로드하여 불특정 다수에게 배포하여 저작권법위반.
+
+2. 불송치이유
+1) 인정되는 사실
+고소인은 본 건에 대한 고소를 취소하며 고소취소장을 제출한 사실은 인정된다.
+
+2) 판단
+저작권법 제140조 제1항에 따라, 본 건의 저작권법위반 죄에 대한 공소는 고소가 있어야 하며, 고소인이 고소를 취소한 이상 공소권이 소멸되었다.
+
+3) 결론
+공소권 없다.
+
+Wait, the example output_1's 불송치이유 ends with "공소권 없다." So the last line should be "공소권 없다."
+
+In the example, it's written as "공소권 없다." without the "결론" part. Wait, looking at output_1:
+
+2. 불송치이유
+본 고소 사실은 ... 공소권 없다.
+
+So the conclusion is part of the text. So in the draft, the last sentence should be "공소권 없다."
+
+So the structure for the reason should be:
+
+[Explanation] 공소권 없다.
+
+So in the draft, after the judgment, the last line is "공소권 없다."
+
+So the correct structure is:
+
+2. 불송치이유
+1) 인정되는 사실
+...
+2) 판단
+...
+공소권 없다.
+
+Wait, in output_1, the reason is:
+
+본 고소 사실은 ... 공소권 없다.
+
+So it's a single sentence ending with the conclusion.
+
+But the rules say for 공소권없음, use "인정되는 사실 → 판단 → 결론" structure.
+
+Looking at the rules:
+
+**나. '각하', '공소권없음', '죄가안됨', '혐의없음(범죄인정안됨)' 결정의 경우:** `인정되는 사실 → 판단 → 결론`의 간소화된 구조로 작성한다.
+
+So the structure should have those three parts.
+
+In output_1, the reason is:
+
+본 고소 사실은 ... 공소권 없다.
+
+But that's a bit condensed. Let's check output_1's actual text:
+
+"본 고소 사실은 피고소인이 '2022. 1. 1.부터 2022. 12. 31.까지의 기간 동안 회사 자금을 횡령하였다'는 범죄사실로 이미 유죄 확정판결(서울중앙지방법원 2023고단1234, 2024. 3. 23. 확정)을 받은 업무상횡령 범행의 포괄일죄 관계에 있다. 따라서 위 확정판결의 효력은 본 고소 사실에도 미치므로, 동일한 범죄에 대하여 다시 공소를 제기할 수 없다. 공소권 없다."
+
+So it's structured as:
+
+- 인정되는 사실 (the fact that the prior conviction covers this)
+- 판단 (the legal reasoning)
+- 결론 (공소권 없다)
+
+So the draft should follow that.
+
+So for this case:
+
+1) 인정되는 사실: 고소인이 고소를 취소함.
+
+2) 판단: 저작권법 제140조에 따라 공소는 고소가 있어야 하므로, 고소 취소로 공소권 소멸.
+
+3) 결론: 공소권 없다.
+
+So the text should be:
+
+1) 인정되는 사실
+고소인은 본 건에 대한 고소를 취소하며 고소취소장을 제출한 사실은 인정된다.
+
+2) 판단
+저작권법 제140조 제1항에 따라, 본 건의 저작권법위반 죄에 대한 공소는 고소가 있어야 하며, 고소인이 고소를 취소한 이상 공소권이 소멸되었다.
+
+3) 결론
+공소권 없다.
+
+But in the example, the conclusion is part of the judgment sentence. However, the rules specify to have the three parts.

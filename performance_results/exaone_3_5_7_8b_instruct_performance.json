@@ -1,0 +1,55 @@
+{
+  "model_name": "exaone_3_5_7_8b_instruct",
+  "measurement_count": 4,
+  "individual_metrics": [
+    {
+      "model_name": "exaone_3_5_7_8b_instruct",
+      "ttft_ms": 319.73719596862793,
+      "tps": 193.00787052648695,
+      "total_tokens": 1070,
+      "total_time_s": 5.54381537437439,
+      "timestamp": "2025-08-13T05:07:20.354365"
+    },
+    {
+      "model_name": "exaone_3_5_7_8b_instruct",
+      "ttft_ms": 124.17387962341309,
+      "tps": 190.85502390813474,
+      "total_tokens": 748,
+      "total_time_s": 3.9192051887512207,
+      "timestamp": "2025-08-13T05:07:29.772833"
+    },
+    {
+      "model_name": "exaone_3_5_7_8b_instruct",
+      "ttft_ms": 180.49001693725586,
+      "tps": 200.62843859888991,
+      "total_tokens": 1052,
+      "total_time_s": 5.243523836135864,
+      "timestamp": "2025-08-13T05:07:39.861333"
+    },
+    {
+      "model_name": "exaone_3_5_7_8b_instruct",
+      "ttft_ms": 89.9496078491211,
+      "tps": 185.21665870225888,
+      "total_tokens": 980,
+      "total_time_s": 5.291100740432739,
+      "timestamp": "2025-08-13T05:07:49.901312"
+    }
+  ],
+  "statistics": {
+    "ttft_stats": {
+      "mean": 178.5876750946045,
+      "median": 152.33194828033447,
+      "min": 89.9496078491211,
+      "max": 319.73719596862793,
+      "std": 101.23302203340596
+    },
+    "tps_stats": {
+      "mean": 192.42699793394263,
+      "median": 191.93144721731085,
+      "min": 185.21665870225888,
+      "max": 200.62843859888991,
+      "std": 6.378639774622605
+    }
+  },
+  "generated_at": "2025-08-13T05:07:56.590123"
+}

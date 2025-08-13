@@ -1,0 +1,55 @@
+{
+  "model_name": "qwen3_30b_thinking",
+  "measurement_count": 4,
+  "individual_metrics": [
+    {
+      "model_name": "qwen3_30b_thinking",
+      "ttft_ms": 508.6042881011963,
+      "tps": 123.2881823373323,
+      "total_tokens": 1746,
+      "total_time_s": 14.161941289901733,
+      "timestamp": "2025-08-13T04:59:00.264831"
+    },
+    {
+      "model_name": "qwen3_30b_thinking",
+      "ttft_ms": 169.31796073913574,
+      "tps": 142.2161588119677,
+      "total_tokens": 3905,
+      "total_time_s": 27.45820188522339,
+      "timestamp": "2025-08-13T04:59:42.066418"
+    },
+    {
+      "model_name": "qwen3_30b_thinking",
+      "ttft_ms": 276.2160301208496,
+      "tps": 123.90267089663588,
+      "total_tokens": 3439,
+      "total_time_s": 27.755656719207764,
+      "timestamp": "2025-08-13T05:00:37.549679"
+    },
+    {
+      "model_name": "qwen3_30b_thinking",
+      "ttft_ms": 98.00243377685547,
+      "tps": 139.20341553612332,
+      "total_tokens": 3848,
+      "total_time_s": 27.64299988746643,
+      "timestamp": "2025-08-13T05:01:32.937218"
+    }
+  ],
+  "statistics": {
+    "ttft_stats": {
+      "mean": 263.0351781845093,
+      "median": 222.76699542999268,
+      "min": 98.00243377685547,
+      "max": 508.6042881011963,
+      "std": 179.34756403462993
+    },
+    "tps_stats": {
+      "mean": 132.1526068955148,
+      "median": 131.5530432163796,
+      "min": 123.2881823373323,
+      "max": 142.2161588119677,
+      "std": 9.960395681479888
+    }
+  },
+  "generated_at": "2025-08-13T05:02:00.538751"
+}
